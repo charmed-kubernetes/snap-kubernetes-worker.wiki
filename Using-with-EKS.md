@@ -40,7 +40,7 @@ sudo dpkg -i ./snapd_2.42.4+demo2_amd64.deb
 Then, install the custom core.
 
 ```
-wget [TODO add URL]
+wget https://people.canonical.com/~joeborg/eks-snap-core/core18_20191127_amd64.snap
 sudo snap install ./core*.snap --dangerous
 ```
 
