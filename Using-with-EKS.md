@@ -33,8 +33,8 @@ sudo apt remove snapd -y
 And replace it with the custom `snapd`.
 
 ```
-wget https://people.canonical.com/~jamie/snapd-demo/snapd_2.42.4+demo2_amd64.deb
-sudo dpkg -i ./snapd_2.42.4+demo2_amd64.deb
+https://people.canonical.com/~jamie/snapd-demo/snapd_2.42.5+demo3_amd64.deb
+sudo dpkg -i ./snapd_2.42.5+demo3_amd64.deb
 ```
 
 Then, install the custom core.
