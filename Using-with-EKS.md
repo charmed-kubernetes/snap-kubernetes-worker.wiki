@@ -23,7 +23,7 @@ aws eks --region us-east-1 update-kubeconfig --name [cluster name]
 This will save the kubeconfig file in `~/.kube/config`.
 
 ```
-aws eks describe-cluster --name [cluster name] --query cluster.certificateAuthority.data --region us-east-1 > ca.crt
+aws eks describe-cluster --name [cluster name] --query cluster.certificateAuthority.data --region us-east-1 | sed 's/"//g' | base64 -d > ca.crt
 ```
 
 This will save the CA certificate file in `./ca.crt`.
