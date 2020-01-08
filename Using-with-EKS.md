@@ -14,6 +14,20 @@ Grab the name of the cluster from that output.  If you miss it, you can find it 
 eksctl get cluster --region us-east-1
 ```
 
+We'll then need the kubeconfig file and the ca cert.
+
+```
+aws eks --region us-east-1 update-kubeconfig --name [cluster name]
+```
+
+This will save the kubeconfig file in `~/.kube/config`.
+
+```
+aws eks describe-cluster --name [cluster name] --query cluster.certificateAuthority.data --region us-east-1 > ca.crt
+```
+
+This will save the CA certificate file in `./ca.crt`.
+
 ## Adding a worker
 
 ### Starting an instance
@@ -69,7 +83,7 @@ Then transfer the resulting `.snap` file to the worker instance and install it.
 ```
 sudo snap install ./kubernetes-worker_*.snap --dangerous
 
-for i in docker-privileged k8s-kubelet dot-kube docker-support firewall-control hardware-observe kernel-module-control mount-observe network-control process-control system-observe; do snap connect kubernetes-worker:$i; done
+for i in docker-privileged k8s-kubelet dot-kube docker-support firewall-control hardware-observe kernel-module-control mount-observe network-control process-control system-observe; do sudo snap connect kubernetes-worker:$i; done
 
 sudo snap set kubernetes-worker kubeconfig="$(cat ~/.kube/config)"
 sudo snap set kubernetes-worker cacert="$(cat ~/ca.crt)"
