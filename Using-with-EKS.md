@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-Create an EKS cluster.  The following example uses Ubuntu 18.04.
+Create an EKS cluster.  The following example uses Ubuntu 18.04 and Kubernetes 1.14 (currently, that's the the latest that can be used with EKS).
 
 ```
-eksctl create cluster --nodes 1  --node-type t3.medium --zones us-east-1a --zones us-east-1b --zones us-east-1c --node-ami ami-0d03e44a2333dea65 --region us-east-1
+eksctl create cluster --nodes 1  --node-type t3.medium --zones us-east-1a --zones us-east-1b --zones us-east-1c  --region us-east-1 --ssh-access --node-ami-family Ubuntu1804 --version 1.14
 ```
 
 Grab the name of the cluster from that output.  If you miss it, you can find it with the following command.
@@ -14,13 +14,15 @@ Grab the name of the cluster from that output.  If you miss it, you can find it 
 eksctl get cluster --region us-east-1
 ```
 
-We'll then need the kubeconfig file and the ca cert.
+We'll then need the kubeconfig file and the ca cert.  This should have been saved to `~/.kube/config`, if not you can grab it with the following command.
 
 ```
 aws eks --region us-east-1 update-kubeconfig --name [cluster name]
 ```
 
 This will save the kubeconfig file in `~/.kube/config`.
+
+To grab the CA certificate file, in the correct format, run the following command.
 
 ```
 aws eks describe-cluster --name [cluster name] --query cluster.certificateAuthority.data --region us-east-1 | sed 's/"//g' | base64 -d > ca.crt
@@ -49,13 +51,6 @@ And replace it with the custom `snapd`.
 ```
 wget https://people.canonical.com/~jamie/snapd-demo/snapd_2.42.5+demo3_amd64.deb
 sudo dpkg -i ./snapd_2.42.5+demo3_amd64.deb
-```
-
-Then, install the custom core.
-
-```
-wget https://people.canonical.com/~joedborg/eks-snap-core/core18_20191127_amd64.snap
-sudo snap install ./core*.snap --dangerous
 ```
 
 ## Install kubernetes-worker
