@@ -80,6 +80,7 @@ sudo snap install ./kubernetes-worker_*.snap --dangerous
 
 for i in docker-privileged k8s-kubelet dot-kube docker-support firewall-control hardware-observe kernel-module-control mount-observe network-control process-control system-observe; do sudo snap connect kubernetes-worker:$i; done
 
+sudo snap set kubernetes-worker cloud-provider=aws
 sudo snap set kubernetes-worker kubeconfig="$(cat ~/.kube/config)"
 sudo snap set kubernetes-worker cacert="$(cat ~/ca.crt)"
 ```
