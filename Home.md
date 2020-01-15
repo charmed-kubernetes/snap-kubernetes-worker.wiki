@@ -1,1 +1,1 @@
-Welcome to the snap-kubernetes-worker wiki!
+For help, see the [README](https://github.com/charmed-kubernetes/snap-kubernetes-worker/blob/master/README.md).
