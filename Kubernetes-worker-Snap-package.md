@@ -1,1 +1,0 @@
-For help, see the [README](https://github.com/charmed-kubernetes/snap-kubernetes-worker/blob/master/README.md).
