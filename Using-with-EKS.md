@@ -53,8 +53,29 @@ wget https://people.canonical.com/~jamie/snapd-demo/snapd_2.42.5+demo3_amd64.deb
 sudo dpkg -i ./snapd_2.42.5+demo3_amd64.deb
 ```
 
-## Install kubernetes-worker
+### Installing kubernetes-worker
 
+Currently, we need to install from the 1.14 channel as this is the latest version that EKS supports.
+
+```
+sudo snap install kubernetes-worker --channel 1.14/stable
+```
+
+Connect the non-automatic interface.
+
+```
+sudo snap connect kubernetes-worker:kernel-module-control
+```
+
+Then set all the configuration needed to start the kubelet.
+
+```
+sudo snap set kubernetes-worker cloud-provider=aws
+sudo snap set kubernetes-worker kubeconfig="$(cat ~/.kube/config)"
+sudo snap set kubernetes-worker cacert="$(cat ~/ca.crt)"
+```
+
+## Developing the Snap
 ### Building the Snap
 
 Build the snap by cloning this repo and then using `snapcraft`.
@@ -68,7 +89,7 @@ sudo snap install snapcraft --classic
 Clone this repo and build.
 
 ```
-git clone https://github.com/charmed-kubernetes/snap-kubernetes-worker.git -b eks-support
+git clone https://github.com/charmed-kubernetes/snap-kubernetes-worker.git
 cd snap-kubernetes-worker
 snapcraft --use-lxd
 ```
