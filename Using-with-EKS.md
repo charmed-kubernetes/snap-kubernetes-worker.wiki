@@ -58,7 +58,7 @@ sudo dpkg -i ./snapd_2.42.5+demo3_amd64.deb
 Currently, we need to install from the 1.14 channel as this is the latest version that EKS supports.
 
 ```
-sudo snap install kubernetes-worker --channel 1.14/stable
+sudo snap install kubernetes-worker --channel 1.14/edge
 ```
 
 Connect the non-automatic interface.
