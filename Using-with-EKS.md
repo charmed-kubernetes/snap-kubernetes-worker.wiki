@@ -34,7 +34,7 @@ This will save the CA certificate file in `./ca.crt`.
 
 ### Starting an instance
 
-Start an EC2 node within the same region as the control plane and connect with the same VPC and SGs.  Enable SSH access.
+Start an EC2 node within the same region as the control plane and connect with the same VPC and SGs.  It must also have the same IAM role.  Enable SSH access.
 
 It's important to tag the node with key `kubernetes.io/cluster/[cluster name]` and value `owned`.  Without this, the Kubelet will fail to start.
 
