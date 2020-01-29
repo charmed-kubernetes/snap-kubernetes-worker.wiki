@@ -49,8 +49,8 @@ sudo apt remove snapd -y
 And replace it with the custom `snapd`.
 
 ```
-wget https://people.canonical.com/~jamie/snapd-demo/snapd_2.42.5+demo3_amd64.deb
-sudo dpkg -i ./snapd_2.42.5+demo3_amd64.deb
+wget https://people.canonical.com/~jamie/snapd-demo/snapd_2.43.2+demo1_amd64.deb
+sudo dpkg -i ./snapd_2.43.2+demo1_amd64.deb
 ```
 
 ### Installing kubernetes-worker
